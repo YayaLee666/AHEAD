@@ -51,9 +51,8 @@ def get_node_classification_metrics(predicts: torch.Tensor, labels: torch.Tensor
 
     metrics = {}
 
-    # Ranking-based metrics (do not depend on threshold)
+    # Ranking-based metrics
     metrics["AUROC"] = roc_auc_score(labels, predicts)
-    metrics["AUPRC"] = average_precision_score(labels, predicts)
 
     # Compute best threshold based on F1
     precision, recall, thresholds = precision_recall_curve(labels, predicts)
@@ -99,7 +98,6 @@ def get_edge_classification_metrics(predicts: torch.Tensor, labels: torch.Tensor
 
     metrics = {}
     metrics["AUROC"] = roc_auc_score(labels, predicts)
-    metrics["AUPRC"] = average_precision_score(labels, predicts)
 
     # Compute best threshold based on F1
     precision, recall, thresholds = precision_recall_curve(labels, predicts)
